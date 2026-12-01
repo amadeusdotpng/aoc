@@ -1,4 +1,4 @@
-import Data.List (transpose)
+import Data.List
 data Round = Round Int Int Int deriving (Show)
 
 getFile :: IO [[String]]
@@ -39,10 +39,10 @@ main = do
     -- Part 1
     let valid_games = filter (any (isValidRound (Round 12 13 14)) . snd) all_games
     let count = sum $ fst <$> valid_games
-    print count
+    print $ "A: " ++ show count
 
 
     -- Part 2
     let powers = powerGame . snd <$> all_games
     let powers_sum = sum powers
-    print powers_sum
+    print $ "B: " ++ show powers_sum
