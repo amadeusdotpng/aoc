@@ -1,0 +1,36 @@
+# find value for A s.t. it will print out program
+
+0 -> A := A >> combo
+1 -> B := B ^ literal
+2 -> B := combo % 8
+
+3 -> jmp to literal if A is not 0
+
+4 -> B := B ^ C
+
+5 -> print combo % 8
+
+6 -> B := A >> combo
+7 -> C := A >> combo
+
+program:
+0   1   2   3   4   5   6   7
+-------------------------------
+2 4 1 3 7 5 0 3 4 1 1 5 5 5 3 0
+2   1   7   0   4   1   5   3
+
+notes
+--------
+* printing occurs at the sixth instruction
+* printing is the "last" instruction before looping
+* prints the value at B
+* reverse series of operations
+
+0: B := A % 8       // gets the 3 rightmost bits of A
+1: B := B ^ 011     // B ^ 011; B can be from 0 - 7
+2: C := A >> B      // get value bitshifted to the right from 0 - 7
+3: A := A >> 3      // A gets reduced here
+4: B := B ^ C       // B is going to be 3 bits in the end, so the 3 rightmost bits of A matters
+5: B := B ^ 101     
+6: print (B % 8)    // makes B 3 bits in the end
+7: loop
